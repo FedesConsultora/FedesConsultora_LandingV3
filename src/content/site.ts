@@ -11,6 +11,8 @@ export const nav = [
   { label: 'Inicio', href: '/' },
   { label: 'Consultoría', href: '/consultoria' },
   { label: 'Onboardings', href: '/onboardings' },
+  // Unidad Mercado Libre (docs/11-unidad-mercado-libre.md). El sitio no tiene menú «Servicios».
+  { label: 'Mercado Libre', href: '/mercado-libre' },
   { label: 'Casos', href: '/casos' },
   { label: 'Contacto', href: '/contacto' },
 ];

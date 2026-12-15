@@ -111,3 +111,89 @@ describe('parseContactoForm', () => {
     expect(honeypotCompleto(archivo)).toBe(true);
   });
 });
+
+describe('formulario de /mercado-libre', () => {
+  const ml = () => {
+    const form = new FormData();
+    form.set('origen', 'mercado-libre');
+    form.set('nombre', 'Ana Pérez');
+    form.set('empresa', 'Empresa SA');
+    form.set('email', 'ANA@EXAMPLE.COM');
+    form.set('telefono', '+54 9 11 5555-5555');
+    form.set('tienda_ml', 'mercadolibre.com.ar/tienda/empresa-sa');
+    form.set('facturacion_ml', 'Hasta $10 millones');
+    form.set('privacidad', 'on');
+    return form;
+  };
+
+  it('entra al pipeline como Mercado Libre, con teléfono en whatsapp y el resto en comentarios', () => {
+    const r = parseContactoForm(ml());
+    expect(r).toEqual({
+      ok: true,
+      fields: {
+        nombre: 'Ana Pérez',
+        empresa: 'Empresa SA',
+        email: 'ana@example.com',
+        cargo: null,
+        whatsapp: '+54 9 11 5555-5555',
+        tamano: 'Sin dato',
+        resolver: 'Mercado Libre',
+        ruta_referido: 'Mercado Libre',
+        comentarios:
+          'Link a tu tienda de Mercado Libre: https://mercadolibre.com.ar/tienda/empresa-sa · Facturación mensual en Mercado Libre: Hasta $10 millones',
+        gclid: null,
+        gbraid: null,
+        wbraid: null,
+      },
+    });
+  });
+
+  it('acepta el envío sin tienda (todavía no vende) pero exige teléfono y rango válido', () => {
+    const sinTienda = ml();
+    sinTienda.delete('tienda_ml');
+    const r = parseContactoForm(sinTienda);
+    expect(r.ok && r.fields.comentarios).toContain('sin tienda');
+
+    const sinTelefono = ml();
+    sinTelefono.delete('telefono');
+    expect(parseContactoForm(sinTelefono)).toEqual({ ok: false, error: 'missing_telefono' });
+
+    const telefonoRaro = ml();
+    telefonoRaro.set('telefono', 'llamame');
+    expect(parseContactoForm(telefonoRaro)).toEqual({ ok: false, error: 'invalid_telefono' });
+
+    const rango = ml();
+    rango.set('facturacion_ml', 'Un montón');
+    expect(parseContactoForm(rango)).toEqual({ ok: false, error: 'invalid_facturacion_ml' });
+
+    const tienda = ml();
+    tienda.set('tienda_ml', 'javascript:alert(1)');
+    expect(parseContactoForm(tienda)).toEqual({ ok: false, error: 'invalid_tienda_ml' });
+
+    const sinPrivacidad = ml();
+    sinPrivacidad.delete('privacidad');
+    expect(parseContactoForm(sinPrivacidad)).toEqual({ ok: false, error: 'privacy' });
+  });
+
+  it('rechaza orígenes desconocidos o repetidos', () => {
+    const otro = ml();
+    otro.set('origen', 'otro');
+    expect(parseContactoForm(otro)).toEqual({ ok: false, error: 'invalid_origen' });
+
+    const doble = ml();
+    doble.append('origen', 'mercado-libre');
+    expect(parseContactoForm(doble)).toEqual({ ok: false, error: 'invalid_origen' });
+  });
+
+  it('Contacto acepta como origen las páginas de unidades, pero no cualquier ruta', () => {
+    for (const ruta of ['Mercado Libre', 'Tienda Nube', 'Humand']) {
+      const form = valido();
+      form.set('ruta_referido', ruta);
+      const r = parseContactoForm(form);
+      expect(r.ok && r.fields.ruta_referido).toBe(ruta);
+    }
+    const form = valido();
+    form.set('ruta_referido', 'Cualquier cosa');
+    expect(parseContactoForm(form)).toEqual({ ok: false, error: 'invalid_ruta_referido' });
+  });
+});

@@ -1,0 +1,280 @@
+---
+// Unidad Mercado Libre (docs/11-unidad-mercado-libre.md). Fedes es la marca madre: sin logo ni
+// sello oficial de Mercado Libre, sin precios y sin casos hasta tener autorización.
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Abstract from '../components/Abstract.astro';
+import Arrow from '../components/Arrow.astro';
+import { mercadoLibre as c, RESOLVER_MERCADO_LIBRE } from '../content/mercado-libre';
+import { contacto } from '../content/contacto';
+import { ORIGEN_MERCADO_LIBRE } from '../lib/contacto-form';
+import { SITE_URL, providerRef } from '../lib/seo';
+
+const serviceSchema = [
+  {
+    '@type': 'Service',
+    '@id': `${SITE_URL}/mercado-libre#servicio`,
+    name: 'Gestión de cuentas de Mercado Libre',
+    serviceType: 'Gestión de cuentas de Mercado Libre',
+    description: c.meta.description,
+    provider: providerRef,
+    areaServed: { '@type': 'Country', name: 'Argentina' },
+    url: `${SITE_URL}/mercado-libre`,
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: c.servicios.gestion.title,
+      itemListElement: c.servicios.gestion.items.map((s) => ({
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name: s.title, description: s.body },
+      })),
+    },
+  },
+];
+
+const L = c.form.labels;
+const field =
+  'mt-2 w-full rounded-xl border border-ink/25 bg-white px-4 py-3.5 font-display text-base font-normal text-ink placeholder:text-ink/40 focus:border-azul';
+const label = 'block font-display text-sm font-semibold';
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+---
+
+<Base title={c.meta.title} description={c.meta.description} crumb="Mercado Libre" schema={serviceSchema}>
+  <PageHero {...c.hero} />
+
+  <!-- Propuesta de valor -->
+  <section class="section">
+    <div class="container-fedes grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:gap-20">
+      <h2 data-reveal class="text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">{c.propuesta.title}</h2>
+      <p data-reveal style="--d:150ms" class="lead text-ink/80 lg:pt-3">{c.propuesta.body}</p>
+    </div>
+  </section>
+
+  <!-- Servicios -->
+  <section class="relative isolate overflow-hidden bg-azul/[0.06] py-20 md:py-28">
+    <Abstract variant="grid" tone="light" />
+    <div class="container-fedes relative">
+      <div data-reveal class="border-t border-ink/20 pt-6">
+        <p class="eyebrow text-azul">{c.servicios.eyebrow}</p>
+      </div>
+
+      <h2 data-reveal style="--d:80ms" class="mt-8 max-w-3xl text-3xl leading-[1.05] sm:text-5xl">{c.servicios.gestion.title}</h2>
+      <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          c.servicios.gestion.items.map((s, i) => (
+            <div data-reveal style={`--d:${i * 80}ms`} class="flex flex-col rounded-3xl border border-ink/15 bg-white p-8">
+              <span class="font-display text-sm font-semibold text-azul">{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="mt-8 text-xl">{s.title}</h3>
+              <p class="mt-3 text-ink/70">{cap(s.body)}</p>
+            </div>
+          ))
+        }
+      </div>
+
+      <h2 data-reveal class="mt-20 max-w-3xl text-3xl leading-[1.05] sm:text-4xl">{c.servicios.suman.title}</h2>
+      <ul class="mt-10 grid gap-x-12 md:grid-cols-2">
+        {
+          c.servicios.suman.items.map((s, i) => (
+            <li data-reveal style={`--d:${i * 80}ms`} class="flex flex-col border-t border-ink/15 py-7">
+              <div class="flex flex-wrap items-center gap-3">
+                <h3 class="text-xl">{s.title}</h3>
+                {s.badge && <span class="pill text-azul">{s.badge}</span>}
+              </div>
+              <p class="mt-3 text-ink/70">{cap(s.body)}</p>
+              {s.href && (
+                <a href={s.href} class="mt-4 inline-flex items-center gap-2 font-display text-sm font-semibold text-azul hover:text-ink">
+                  Ver más
+                  <Arrow class="h-3.5 w-3.5" />
+                </a>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Cómo trabajamos -->
+  <section class="section relative isolate overflow-hidden bg-ink text-white">
+    <Abstract variant="arcs" />
+    <div class="container-fedes relative">
+      <p data-reveal class="eyebrow text-celeste">{c.proceso.eyebrow}</p>
+      <ol class="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-5 lg:gap-6">
+        {
+          c.proceso.pasos.map((p, i) => (
+            <li data-reveal style={`--d:${i * 100}ms`} class="border-t border-white/20 pt-6">
+              <span class="font-display text-3xl font-extrabold leading-none text-white/30">{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="mt-6 text-xl">{p.title}</h3>
+              <p class="mt-3 text-white/75">{cap(p.body)}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Para quién es -->
+  <section class="section">
+    <div class="container-fedes grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
+      <h2 data-reveal class="text-4xl leading-[1.05] sm:text-5xl">{c.paraQuien.eyebrow}</h2>
+      <ul class="space-y-5">
+        {
+          c.paraQuien.items.map((t, i) => (
+            <li data-reveal style={`--d:${i * 100}ms`} class="flex gap-4 border-t border-ink/15 pt-5">
+              <span class="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+              <span class="lead">{t}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Por qué Fedes -->
+  <section class="relative isolate overflow-hidden bg-azul text-white">
+    <Abstract variant="arcs" />
+    <div class="container-fedes relative py-20 md:py-28">
+      <p data-reveal class="eyebrow text-white/70">{c.porQue.eyebrow}</p>
+      <div class="mt-10 grid gap-8 md:grid-cols-3">
+        {
+          c.porQue.items.map((p, i) => (
+            <div data-reveal style={`--d:${i * 100}ms`} class="border-t border-white/30 pt-6">
+              <h3 class="text-2xl">{p.title}</h3>
+              <p class="mt-3 text-white/85">{cap(p.body)}</p>
+            </div>
+          ))
+        }
+      </div>
+      <p data-reveal class="mt-14 font-display text-lg font-semibold md:text-xl">{c.porQue.partners}</p>
+    </div>
+  </section>
+
+  <!-- Cierre con formulario de diagnóstico (dos pasos: datos y agenda, igual que Contacto) -->
+  <section id="diagnostico" class="section relative isolate scroll-mt-20 overflow-hidden">
+    <Abstract variant="grid" tone="light" />
+    <div class="container-fedes relative grid gap-16 lg:grid-cols-[1fr_1.4fr] lg:gap-24">
+      <div data-reveal>
+        <h2 class="text-4xl leading-[1.05] sm:text-5xl">{c.cierre.title}</h2>
+        <p class="lead mt-6 text-ink/80">{c.cierre.body}</p>
+      </div>
+
+      <div>
+        <div id="paso-datos" data-reveal style="--d:100ms">
+          <form id="ml-form" method="post" action="/api/contacto" class="space-y-6" novalidate>
+            <input type="hidden" name="origen" value={ORIGEN_MERCADO_LIBRE} />
+            <div class="grid gap-6 sm:grid-cols-2">
+              <div class="sm:col-span-2">
+                <label for="nombre" class={label}>{L.nombre}</label>
+                <input id="nombre" name="nombre" type="text" autocomplete="name" required class={field} />
+              </div>
+              <div>
+                <label for="empresa" class={label}>{L.empresa}</label>
+                <input id="empresa" name="empresa" type="text" autocomplete="organization" required class={field} />
+              </div>
+              <div>
+                <label for="email" class={label}>{L.email}</label>
+                <input id="email" name="email" type="email" autocomplete="email" required class={field} />
+              </div>
+              <div>
+                <label for="telefono" class={label}>{L.telefono}</label>
+                <input id="telefono" name="telefono" type="tel" autocomplete="tel" required class={field} />
+              </div>
+              <div>
+                <label for="facturacion_ml" class={label}>{L.facturacion}</label>
+                <select id="facturacion_ml" name="facturacion_ml" required class={field}>
+                  <option value="">{c.form.facturacionPlaceholder}</option>
+                  {c.form.facturacionOptions.map((o) => <option value={o}>{o}</option>)}
+                </select>
+              </div>
+              <div class="sm:col-span-2">
+                <label for="tienda_ml" class={label}>{L.tienda}</label>
+                <input id="tienda_ml" name="tienda_ml" type="text" inputmode="url" autocomplete="url" aria-describedby="tienda-ayuda" class={field} />
+                <p id="tienda-ayuda" class="mt-2 font-display text-xs text-ink/60">{c.form.tiendaAyuda}</p>
+              </div>
+            </div>
+
+            <!-- Anti-spam: campo señuelo que las personas no ven -->
+            <div class="absolute -left-[9999px]" aria-hidden="true">
+              <label>No completar<input type="text" name="web" tabindex="-1" autocomplete="off" /></label>
+            </div>
+
+            <input type="hidden" name="gclid" value="" />
+            <input type="hidden" name="gbraid" value="" />
+            <input type="hidden" name="wbraid" value="" />
+
+            <label class="flex items-start gap-3 font-display text-sm">
+              <input type="checkbox" name="privacidad" required class="mt-1 h-4 w-4 accent-azul" />
+              <span>{contacto.form.privacyPrefix} <a href={contacto.form.privacyLink.href} class="underline underline-offset-4 hover:text-azul" target="_blank">{contacto.form.privacyLink.label}</a>.</span>
+            </label>
+
+            <p id="form-error" role="alert" class="hidden rounded-xl border border-ink/30 bg-ink/[0.04] px-4 py-3 font-display text-sm"></p>
+
+            <button type="submit" class="btn btn-primary" id="form-submit">{c.form.submit}<Arrow /></button>
+          </form>
+        </div>
+
+        <div id="paso-horario" data-reveal class="hidden">
+          <p id="transicion-msg" role="status" class="font-display text-sm font-semibold text-azul"></p>
+          <h2 class="mt-3 text-3xl sm:text-4xl">{contacto.calendario.title}</h2>
+          <p class="lead mt-4 text-ink/70">{contacto.calendario.body}</p>
+          <div class="mt-8 overflow-hidden rounded-3xl border border-ink/15 bg-white">
+            <iframe src={contacto.calendario.embedUrl} title={contacto.calendario.embedTitle} loading="lazy" class="block h-[780px] w-full" style="border:0"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Clic de anuncio guardado por Medicion.astro (mismo criterio que Contacto: 90 días).
+    try {
+      const clic = JSON.parse(localStorage.getItem('fedes_clic_anuncio') || 'null');
+      if (clic && Date.now() - clic.t < 90 * 24 * 60 * 60 * 1000) {
+        for (const campo of ['gclid', 'gbraid', 'wbraid']) {
+          const input = document.querySelector<HTMLInputElement>(`#ml-form input[name="${campo}"]`);
+          if (input && typeof clic[campo] === 'string') input.value = clic[campo];
+        }
+      }
+    } catch {
+      // Sin almacenamiento disponible: el formulario se envía igual.
+    }
+  </script>
+
+  <script define:vars={{ sending: contacto.form.sending, errorText: contacto.form.error, resolver: RESOLVER_MERCADO_LIBRE }}>
+    const form = document.getElementById('ml-form');
+    const btn = document.getElementById('form-submit');
+    const err = document.getElementById('form-error');
+    const pasoDatos = document.getElementById('paso-datos');
+    const pasoHorario = document.getElementById('paso-horario');
+    const transicionMsg = document.getElementById('transicion-msg');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      err.classList.add('hidden');
+      if (!form.reportValidity()) return;
+      btn.disabled = true;
+      const prev = btn.innerHTML;
+      btn.textContent = sending;
+      try {
+        const data = new FormData(form);
+        const res = await fetch(form.action, { method: 'POST', body: data });
+        if (!res.ok) throw new Error(String(res.status));
+
+        // Conversión para GA4 y Google Ads vía GTM. Nunca datos personales del lead.
+        (window.dataLayer = window.dataLayer || []).push({ event: 'generate_lead', form_id: 'mercado-libre', resolver });
+
+        const nombre = String(data.get('nombre') || '').trim().split(' ')[0];
+        transicionMsg.textContent = `¡Gracias${nombre ? ', ' + nombre : ''}! Ahora elegí un horario para tu sesión.`;
+
+        pasoDatos.classList.add('hidden');
+        pasoHorario.classList.remove('hidden');
+        requestAnimationFrame(() => pasoHorario.classList.add('is-visible'));
+        pasoHorario.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } catch {
+        err.textContent = errorText;
+        err.classList.remove('hidden');
+        btn.innerHTML = prev;
+        btn.disabled = false;
+      }
+    });
+  </script>
+</Base>

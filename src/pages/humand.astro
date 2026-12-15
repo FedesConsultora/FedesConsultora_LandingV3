@@ -1,0 +1,59 @@
+---
+// Humand (docs/11-unidad-mercado-libre.md). Fedes es partner de referidos: no vende ni implementa
+// la plataforma. Las consultas de «Quiero una demo» llegan a Fedes (Contacto) y Fedes deriva a Humand.
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Abstract from '../components/Abstract.astro';
+import Arrow from '../components/Arrow.astro';
+import { humand as c } from '../content/humand';
+
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+---
+
+<Base title={c.meta.title} description={c.meta.description} crumb="Humand">
+  <PageHero {...c.hero} />
+
+  <!-- Qué hacemos -->
+  <section class="relative isolate overflow-hidden bg-azul/[0.06] py-20 md:py-28">
+    <Abstract variant="grid" tone="light" />
+    <div class="container-fedes relative">
+      <div data-reveal class="border-t border-ink/20 pt-6">
+        <p class="eyebrow text-azul">{c.queHacemos.eyebrow}</p>
+      </div>
+      <div class="mt-12 grid gap-5 md:grid-cols-3">
+        {
+          c.queHacemos.items.map((s, i) => (
+            <div data-reveal style={`--d:${i * 80}ms`} class="flex flex-col rounded-3xl border border-ink/15 bg-white p-8">
+              <span class="font-display text-sm font-semibold text-azul">{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="mt-8 text-xl">{s.title}</h3>
+              <p class="mt-3 text-ink/70">{cap(s.body)}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Para quién es y por qué con Fedes -->
+  <section class="section">
+    <div class="container-fedes grid gap-14 md:grid-cols-2 md:gap-20">
+      <div data-reveal>
+        <p class="eyebrow text-azul">{c.paraQuien.eyebrow}</p>
+        <p class="lead mt-6 text-ink/80">{c.paraQuien.body}</p>
+      </div>
+      <div data-reveal style="--d:120ms">
+        <p class="eyebrow text-azul">{c.porQue.eyebrow}</p>
+        <p class="lead mt-6 text-ink/80">{c.porQue.body}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cierre -->
+  <section class="section relative isolate overflow-hidden bg-azul text-white">
+    <Abstract variant="arcs" />
+    <div class="container-fedes max-w-4xl text-center">
+      <h2 data-reveal class="text-4xl leading-[1.05] sm:text-5xl">{c.cierre.title}</h2>
+      <a data-reveal style="--d:160ms" href={c.cierre.cta.href} class="btn btn-light mt-10">{c.cierre.cta.label}<Arrow /></a>
+    </div>
+  </section>
+</Base>

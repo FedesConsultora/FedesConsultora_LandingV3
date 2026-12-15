@@ -16,14 +16,14 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
       <img src={site.logo} alt="Fedes Consultora" width="2620" height="976" class="h-10 w-auto md:h-12" />
     </a>
 
-    <nav aria-label="Principal" class="hidden items-center gap-9 md:flex">
+    <nav aria-label="Principal" class="hidden items-center gap-9 xl:flex">
       {
         nav.map((item) => (
           <a
             href={item.href}
             aria-current={isActive(item.href) ? 'page' : undefined}
             class:list={[
-              'font-display text-sm font-medium transition-colors hover:text-celeste',
+              'whitespace-nowrap font-display text-sm font-medium transition-colors hover:text-celeste',
               isActive(item.href) ? 'text-white underline decoration-accent decoration-2 underline-offset-8' : 'text-white/75',
             ]}
           >
@@ -33,7 +33,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
       }
     </nav>
 
-    <a href={ctaNav.href} class="btn btn-light hidden md:inline-flex">
+    <a href={ctaNav.href} class="btn btn-light hidden whitespace-nowrap xl:inline-flex">
       {ctaNav.label}
       <Arrow />
     </a>
@@ -41,7 +41,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     <button
       id="menu-toggle"
       type="button"
-      class="flex h-10 w-10 items-center justify-center md:hidden"
+      class="flex h-10 w-10 items-center justify-center xl:hidden"
       aria-expanded="false"
       aria-controls="menu-mobile"
       aria-label="Abrir menú"
@@ -50,7 +50,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     </button>
   </div>
 
-  <div id="menu-mobile" class="hidden border-t border-white/10 bg-ink md:hidden">
+  <div id="menu-mobile" class="hidden border-t border-white/10 bg-ink xl:hidden">
     <nav aria-label="Principal móvil" class="container-fedes flex flex-col gap-1 py-6">
       {
         nav.map((item) => (

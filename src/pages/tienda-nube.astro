@@ -1,0 +1,76 @@
+---
+// Tienda Nube (docs/11-unidad-mercado-libre.md). Todos los botones de crear tienda usan el link de
+// afiliado de Fedes. Sin precios ni promociones de planes.
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Abstract from '../components/Abstract.astro';
+import Arrow from '../components/Arrow.astro';
+import { tiendaNube as c } from '../content/tienda-nube';
+import { SITE_URL, providerRef } from '../lib/seo';
+
+const serviceSchema = [
+  {
+    '@type': 'Service',
+    '@id': `${SITE_URL}/tienda-nube#servicio`,
+    name: 'Tiendas online en Tienda Nube',
+    serviceType: 'Creación y gestión de tiendas online',
+    description: c.meta.description,
+    provider: providerRef,
+    url: `${SITE_URL}/tienda-nube`,
+  },
+];
+
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+---
+
+<Base title={c.meta.title} description={c.meta.description} crumb="Tienda Nube" schema={serviceSchema}>
+  <PageHero {...c.hero} />
+
+  <!-- Qué hacemos -->
+  <section class="relative isolate overflow-hidden bg-azul/[0.06] py-20 md:py-28">
+    <Abstract variant="grid" tone="light" />
+    <div class="container-fedes relative">
+      <div data-reveal class="border-t border-ink/20 pt-6">
+        <p class="eyebrow text-azul">{c.queHacemos.eyebrow}</p>
+      </div>
+      <div class="mt-12 grid gap-5 sm:grid-cols-2">
+        {
+          c.queHacemos.items.map((s, i) => (
+            <div data-reveal style={`--d:${i * 80}ms`} class="flex flex-col rounded-3xl border border-ink/15 bg-white p-8">
+              <span class="font-display text-sm font-semibold text-azul">{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="mt-8 text-xl">{s.title}</h3>
+              <p class="mt-3 text-ink/70">{cap(s.body)}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Por qué con Fedes -->
+  <section class="section">
+    <div class="container-fedes grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
+      <p data-reveal class="eyebrow text-azul lg:pt-4">{c.porQue.eyebrow}</p>
+      <p data-reveal style="--d:100ms" class="text-3xl leading-[1.15] sm:text-4xl">{c.porQue.body}</p>
+    </div>
+  </section>
+
+  <!-- Cierre: con tienda, diagnóstico; sin tienda, link de afiliado -->
+  <section class="relative isolate overflow-hidden bg-azul text-white">
+    <Abstract variant="arcs" />
+    <div class="container-fedes relative grid gap-12 py-20 md:grid-cols-2 md:py-28">
+      {
+        [c.cierre.conTienda, c.cierre.sinTienda].map((b, i) => (
+          <div data-reveal style={`--d:${i * 120}ms`} class="flex flex-col border-t border-white/30 pt-8">
+            <h2 class="text-3xl sm:text-4xl">{b.title}</h2>
+            <p class="lead mt-4 flex-1 text-white/90">{b.body}</p>
+            <a href={b.cta.href} class="btn btn-light mt-8 self-start">
+              {b.cta.label}
+              <Arrow />
+            </a>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+</Base>

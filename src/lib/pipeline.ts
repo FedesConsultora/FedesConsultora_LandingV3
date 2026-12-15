@@ -2,6 +2,7 @@
 // del formulario del panel. Sin acceso a la base: se puede probar aislado.
 // Los códigos coinciden con los CHECK de db/migrations/003_pipeline.sql.
 import { contacto } from '../content/contacto';
+import { RESOLVER_MERCADO_LIBRE } from '../content/mercado-libre';
 
 type Opcion<C extends string = string> = { codigo: C; etiqueta: string };
 
@@ -51,7 +52,9 @@ export function tamanoDesdeFormulario(texto: string | null | undefined) {
 // PENDIENTE (docs/09-portal-leads.md, decisiones abiertas): alcance geográfico. Lista provisoria.
 export const PAISES = ['Argentina', 'Uruguay', 'Chile', 'Paraguay', 'Bolivia', 'Brasil', 'Perú', 'México', 'España', 'Estados Unidos', 'Otro'];
 
-export const RESOLVER = contacto.form.resolverOptions as readonly string[];
+// Opciones de «¿Qué querés resolver?» del formulario de Contacto, más «Mercado Libre», con el que
+// entran los leads del formulario de /mercado-libre (docs/11-unidad-mercado-libre.md).
+export const RESOLVER = [...contacto.form.resolverOptions, RESOLVER_MERCADO_LIBRE] as readonly string[];
 
 // Texto de la casilla que acepta quien envía el formulario de Contacto (consentimiento web).
 export const CONSENTIMIENTO_WEB = {

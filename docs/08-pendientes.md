@@ -44,6 +44,22 @@ Los pendientes de contenido no impiden trabajar ni hacer un rehearsal técnico. 
 - **QR:** generarlos solo con `/r/larural` y `/r/angus` publicados y probados en producción, y escanear las pruebas impresas con dos celulares.
 - **Indexación:** hereda `PUBLIC_INDEXABLE`; hoy lleva `noindex` como el resto del sitio. No afecta a quien llega por QR.
 
+## Unidad Mercado Libre, Tienda Nube y Humand (`docs/11-unidad-mercado-libre.md`)
+
+Las tres páginas están en la rama `feat/unidad-mercado-libre` y no se publican hasta resolver:
+
+- **Fecha de publicación:** la confirma Federico (después de firmar el acuerdo y avisar a equipos y clientes).
+- **Nombre de la unidad:** dentro de Fedes o con otra marca. Hoy los textos usan solo «Fedes».
+- **Sello de Mercado Libre:** confirmar en el panel de partners si se puede usar y con qué nombre de categoría. Hasta entonces, solo texto.
+- **Empresa B:** el documento de la unidad la lista en «Por qué Fedes», pero no se publica hasta confirmar la certificación (ver Contenido).
+- **Casos:** autorización escrita de clientes. El bloque no se muestra.
+- **Destino de las consultas:** confirmar a quién llegan. Hoy usan el mismo endpoint, aviso y panel que Contacto (resolver «Mercado Libre»).
+- **Rangos de facturación del formulario:** los rangos son provisorios (el documento pide el dato sin definirlos). Validar con Federico.
+- **Microtextos nuevos a validar:** ayuda del campo de tienda («Si todavía no vendés en Mercado Libre, dejalo vacío.»), «Ver más» en los servicios enlazados y los metadatos de Tienda Nube y Humand.
+- **Logo de Humand:** el acuerdo autoriza usarlo en `/humand` y en «Por qué Fedes»; falta el archivo oficial.
+- **Link de referido de Humand:** si Humand lo entrega, reemplaza el destino de «Quiero una demo» (hoy, Contacto).
+- **Acceso desde la home:** el documento lo pide, pero no hay texto para ese bloque. Hoy el acceso es desde el menú principal.
+
 ## Posicionamiento y Google Ads (fuera del código, en orden)
 
 Hasta el 22/10/2026, Google mostraba «No hay información disponible sobre esta página» porque producción servía `robots.txt` con `Disallow: /` y `noindex` en cada página.

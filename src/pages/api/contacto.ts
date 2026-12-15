@@ -4,6 +4,7 @@ import { honeypotCompleto, parseContactoForm } from '../../lib/contacto-form';
 import { actualizarEstadoFormulario, registrarFormulario } from '../../lib/leads';
 import { crearClienteResend } from '../../lib/resend-client';
 import { runtimeEnv } from '../../lib/runtime-env';
+import { RESOLVER_MERCADO_LIBRE } from '../../content/mercado-libre';
 
 // Único endpoint del formulario de Contacto. Guarda el lead en la base (fuente de verdad
 // para el panel /admin) y, además, intenta avisar por mail con Resend. Si el mail falla,
@@ -101,7 +102,8 @@ export const POST: APIRoute = async ({ request }) => {
       ['¿Qué querés resolver?', fields.resolver],
       // Cargo, WhatsApp y Comentarios ya no los pide el formulario; se incluyen solo si algún día llegan igual.
       ...(fields.cargo ? ([['Cargo', fields.cargo]] as [string, string][]) : []),
-      ...(fields.whatsapp ? ([['WhatsApp', fields.whatsapp]] as [string, string][]) : []),
+      // El formulario de /mercado-libre pide teléfono y lo guarda en la columna whatsapp.
+      ...(fields.whatsapp ? ([['Teléfono / WhatsApp', fields.whatsapp]] as [string, string][]) : []),
       ...(fields.comentarios ? ([['Comentarios', fields.comentarios]] as [string, string][]) : []),
     ];
     const html =
@@ -114,7 +116,7 @@ export const POST: APIRoute = async ({ request }) => {
         from,
         to,
         replyTo: fields.email,
-        subject: `Sesión de diagnóstico: ${fields.empresa}`,
+        subject: `Sesión de diagnóstico${fields.resolver === RESOLVER_MERCADO_LIBRE ? ' (Mercado Libre)' : ''}: ${fields.empresa}`,
         html,
         text,
       });
